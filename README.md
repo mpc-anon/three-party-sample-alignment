@@ -54,7 +54,7 @@ than a hidden claim of linear work for quadratic program lists. See
 Real cryptographic operations are executed; there are no ideal-oracle or
 analytical-runtime substitutions in native runs. This is a research prototype,
 not an independently audited deployment. Correct output tests do not prove
-privacy. The paper's correlated-reduction rank/abort conditions remain explicit.
+privacy. The paper states the correlated-reduction completion bound and joint-view argument under the explicit base-encoding, independent-oracle and primitive conditions.
 Network labels must refer to actual qdisc/ping records. Original lost-code
 timing coordinates are not reproduced or adopted as new experimental evidence.
 Published-baseline speedups require matched baseline implementations and are

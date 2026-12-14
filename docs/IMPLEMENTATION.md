@@ -5,7 +5,7 @@ for repository organization. No PUPSI protocol source is incorporated.
 
 | Paper operation | Executed realization |
 |---|---|
-| Correlated OKVS original/refresh/aggregate | volePSI Baxos, GF(2^128), common public hash seed and capacity; randomized solve |
+| Correlated OKVS original/refresh/aggregate | volePSI Baxos base plus an independent GF128 coordinate; common public base seed, coordinate salt and capacity; explicit uniform-fiber wrapper |
 | PRG labels, correlation and canceling masks | cryptoTools AES PRNG; fresh OS seed each execution |
 | bOPPRF membership shares | volePSI RsOpprfSender/Receiver; domain-separated query keys; independent alpha |
 | bssPMT | RsOPPRF plus 128-bit GMW is-zero using real Silent OT triple generation |
@@ -14,7 +14,7 @@ for repository organization. No PUPSI protocol source is incorporated.
 
 `literal` materializes every (candidate, sender element) entry with bounded
 memory chunks. Its total work remains quadratic. `bucketed` is an EXPLICIT
-concrete refinement that must be incorporated into the paper's protocol:
+concrete realization specified in Section 5.3 of the manuscript:
 
 1. P1 cuckoo-hashes candidates (labels for intersection; identifiers for
    difference) into library SSP40, three-hash, stashless bins. Seed is public;
@@ -49,9 +49,7 @@ false positives and false negatives. This does not prove transcript privacy.
 Research prototype; at most one static semi-honest corruption; no collusion.
 Localhost TCP is unauthenticated. Remote use assumes authenticated confidential
 pairwise channels, including P2/P3 mask-seed transfer. Their establishment and
-TLS overhead are outside these local benchmarks. The correlated-OKVS joint
-privacy and unintended-match properties remain construction-level proof
-obligations. Library names and passing correctness tests do not discharge them.
+TLS overhead are outside these local benchmarks. The independent-coordinate and uniform-fiber lemmas state the correlated-view and matching arguments under the documented base-encoding, independent-oracle and primitive assumptions. Passing output tests is not treated as a proof of privacy.
 
 Crypto uses OS entropy; dataset seeds only reproduce public synthetic inputs.
 The pinned Baxos parallel randomized solver was adapted to derive independent
@@ -91,3 +89,18 @@ uniform-fiber vector addition. Both original and refreshed vectors use this
 same extension. See `UNIFORM_FIBER_PROOF.md` for the explicit rank bound,
 random-oracle model, per-comparison versus total false-positive distinction,
 and retained base primitive assumptions. Current evidence was freshly rerun.
+
+
+## Final notation correspondence
+
+The paper reserves rho(x) for `Okvs::column`; eta_j denotes an ideal
+unprogrammed OPPRF value, not another implementation coordinate. Candidate
+labels t_k correspond to `labels`; tau is used only for the baseline
+corruption threshold. Paper branch shares r^B_{i,k} and r^{not C}_{i,k}
+combine into the role vectors r1/r2/r3 before reconstruction masking.
+V^B_k and V^{not C}_k are internal analytical sums, never separately
+reconstructed to P1. beta denotes ROT words and e denotes XOR-shared bits.
+L is the query count (the number of bins in the binned profile), and M
+counts all programmed entries. Binning, the private mapping and the outer
+independent coordinate use the same executed implementation as the current
+100-run evidence; the final review changes terminology and notation only.
