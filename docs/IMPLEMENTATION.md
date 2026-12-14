@@ -13,8 +13,8 @@ for repository organization. No PUPSI protocol source is incorporated.
 | Output | Only native role P1 writes selected identifiers |
 
 `literal` materializes every (candidate, sender element) entry with bounded
-memory chunks. Its total work remains quadratic. `bucketed` is an EXPLICIT
-concrete realization specified in Section 5.3 of the manuscript:
+memory chunks. Its total work remains quadratic. `bucketed` uses the concrete
+construction in Section 5.3 of the manuscript:
 
 1. P1 cuckoo-hashes candidates (labels for intersection; identifiers for
    difference) into library SSP40, three-hash, stashless bins. Seed is public;
@@ -28,21 +28,20 @@ concrete realization specified in Section 5.3 of the manuscript:
    matching hash index; empty bins use random dummies. An independent alpha
    is sampled per bin. No intermediate membership result is disclosed.
 4. In difference, both membership branches, secret membership-bit conversion,
-   ROT and canceling masks use this SAME bin order. P1 privately maps final
+   ROT and canceling masks use this same bin order. P1 privately maps final
    zero tests back to original input positions, ignoring dummy bins.
 
-The branch topologies, zero-sharing expressions and designated output match
-the manuscript. The original literal programming list and the bucketed
-realization are not claimed to have identical costs or identical transcripts.
+Both profiles implement the manuscript's roles, zero-sharing expressions and
+designated output. Their programming lists, costs and transcripts differ.
 Hashing/encoding aborts and finite-field accidental equalities enter the
 error budget. Padding makes all XORed OKVS vectors compatible even when input
 sizes differ. Dummy collisions and 128-bit hash collisions are additional
 negligible events, not logically impossible events.
 
-No ideal cryptographic functionality calls or runtime cost estimates are used
-inside these native executions. Plaintext set operations exist exclusively in
-the independent harness AFTER the three role processes finish, to verify both
-false positives and false negatives. This does not prove transcript privacy.
+The native roles execute the cryptographic operations. After they finish, an
+independent Python harness compares the output with plaintext set operations
+and counts false positives and false negatives. The harness is outside the
+protocol and checks output correctness, rather than transcript privacy.
 
 ## Security scope
 
@@ -55,8 +54,9 @@ Crypto uses OS entropy; dataset seeds only reproduce public synthetic inputs.
 The pinned Baxos parallel randomized solver was adapted to derive independent
 worker PRNGs before launching threads, avoiding concurrent mutation of one
 PRNG pointer. The patch is retained verbatim in `scripts/adapt_dependencies.py`.
-Development under a different binary fingerprint exposed malformed subsequent
-ROT randomness; the final version is remeasured from scratch after this fix.
+The published records use the binary fingerprint in `manifest.json`. Earlier
+development records used a different binary and include a ROT-randomness
+defect; they are not part of the published measurement set.
 Field and computational parameter are 128 bits. Baxos/OPPRF/cuckoo internal
 statistical setting is 40, as specified in the upstream implementation. An
 overall statistical failure target requires combining all primitive and
@@ -68,30 +68,30 @@ Three concurrent processes execute on one machine. Each role records local
 phase times, full protocol time including preprocessing and base OTs, actual
 sent/received library traffic, and peak resident memory. The reported core
 time is the maximum across roles; aggregate sent bytes count each transmission
-once. Launch/connection and harness time are separate. No local run is called
-LAN 10Gbps or WAN 200Mbps/96ms without actual traffic shaping and verification.
+once. Launch/connection and harness time are separate. The network records
+include the applied traffic shaping and measured RTT for each setting.
 
 For statistical reporting, each trial is a fresh full execution with new crypto
 randomness; dataset seed varies by repetition and is matched between modes.
 The suite runs serially in deterministic shuffled order, without dropping
 outliers. Five-run means, sample SDs, medians and Student-t 95% intervals are
-descriptive; small-sample intervals depend on approximate normality. No
-statistically unsupported superiority over published baselines is inferred.
+descriptive and assume approximate normality for the intervals. These runs
+do not include matched baseline repetitions.
 
 
-## Independent-coordinate completion in the revised construction
+## Independent-coordinate encoding
 
-The outer correlated OKVS now has base Baxos size plus one GF128 element.
+The outer correlated OKVS has the base Baxos size plus one GF128 element.
 `Okvs::column` hashes a dedicated domain, a fresh independent public salt
 and the key; `decode` adds `column(key).gf128Mul(d.back())`. The base solve
 encodes adjusted values and a zero final coordinate, followed by the fresh
 uniform-fiber vector addition. Both original and refreshed vectors use this
 same extension. See `UNIFORM_FIBER_PROOF.md` for the explicit rank bound,
 random-oracle model, per-comparison versus total false-positive distinction,
-and retained base primitive assumptions. Current evidence was freshly rerun.
+and the base-primitive assumptions. The current evidence uses this encoder.
 
 
-## Final notation correspondence
+## Notation correspondence
 
 The paper reserves rho(x) for `Okvs::column`; eta_j denotes an ideal
 unprogrammed OPPRF value, not another implementation coordinate. Candidate
@@ -103,4 +103,14 @@ reconstructed to P1. beta denotes ROT words and e denotes XOR-shared bits.
 L is the query count (the number of bins in the binned profile), and M
 counts all programmed entries. Binning, the private mapping and the outer
 independent coordinate use the same executed implementation as the current
-100-run evidence; the final review changes terminology and notation only.
+100-run evidence. The documentation edits leave the executable source and
+measurement records unchanged.
+
+## Counts and measured costs
+
+For balanced nonempty inputs, the binned intersection path programs 3n
+entries, and the difference path programs 6n across its two branches.
+[SCALING.md](SCALING.md) checks these counts against all 60 timing records
+and relates the measured traffic and runtime to the complexity formulas.
+Complete runtime includes preprocessing and base OT, so finite-range timing
+ratios need not equal the growth ratio of the programming lists.

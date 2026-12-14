@@ -1,0 +1,26 @@
+{
+  "source": "Existing 60 timing-run records; no new executions or fitted asymptotic claim",
+  "rows": [
+    {
+      "n": 256,
+      "intersection_entries": 768,
+      "difference_entries": 1536,
+      "intersection_sent_bytes": 359994,
+      "difference_sent_bytes": 805481
+    },
+    {
+      "n": 1024,
+      "intersection_entries": 3072,
+      "difference_entries": 6144,
+      "intersection_sent_bytes": 481322,
+      "difference_sent_bytes": 1073481
+    },
+    {
+      "n": 4096,
+      "intersection_entries": 12288,
+      "difference_entries": 24576,
+      "intersection_sent_bytes": 946458,
+      "difference_sent_bytes": 2162222
+    }
+  ]
+}

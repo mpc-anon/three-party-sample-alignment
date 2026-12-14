@@ -1,4 +1,4 @@
-# Completed decoder and correlated reduction
+# Correlated OKVS encoding and security conditions
 
 Write G_x for the base Baxos row in F^m0. The correlated-reduction wrapper
 uses H_x=(G_x,rho(x)) in F^(m0+1). rho is modeled as an independent random
@@ -52,7 +52,7 @@ at most nA*nB pairs and nA final zero tests gives
 in the ideal-primitive/uniform-source/independent-oracle model. Concrete
 primitive correctness errors and computational replacement terms are added
 separately. At nA=nB=2^18 and |F|=2^128 the explicit term is below 2^-90;
-this is NOT the total failure probability. Base rank, encoding and abort
+this is one part of the total failure budget. Base rank, encoding and abort
 conditions remain standard primitive requirements; SSP40 is not identified
 with the whole-execution guarantee. Successful real matches are preserved
 on successful executions. Accidental equality is a false-positive mechanism;
@@ -62,9 +62,9 @@ abort and true-match correctness are separate issues.
 
 All roles use the extended vector length, encoding, decode and refresh.
 Two salt transmissions and one extra field element per transmitted OKVS
-vector are counted, as are all hashes and field products. The 100 current
-supplementary evidence records were rerun on this revised binary; they are
-not relabeled measurements from the earlier wrapper. There are 10 passing
+vector are counted, as are all hashes and field products. The 100 supplementary
+records use the binary fingerprint in `manifest.json`, which includes this
+extended encoder. They are separate from measurements of an earlier wrapper. There are 10 passing
 regression tests, including exhaustive GF(4) completion checks on 3120
 base-matrix/query configurations. These small-field checks do not measure
 concrete cryptographic failure probabilities or replace the proofs.

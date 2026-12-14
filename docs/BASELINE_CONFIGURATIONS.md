@@ -1,9 +1,10 @@
 # Baseline configuration references
 
-These are documented publication/artifact configurations, not recovered
-execution settings for the manuscript's retained aggregate curves. No new
-baseline benchmark was run to create this table. Source snapshot hashes are
-recorded in `BASELINE_CONFIGURATION_SOURCES.json` and are inspection pins.
+This table gives configurations documented in the cited papers and official
+artifacts. `BASELINE_CONFIGURATION_SOURCES.json` records the inspected source
+versions. These are reference configurations; the historical execution
+settings behind the manuscript's retained curves have not been recovered.
+The table does not report new baseline timings.
 
 | Baseline | Documented configuration | Accounting / implementation reference |
 |---|---|---|
