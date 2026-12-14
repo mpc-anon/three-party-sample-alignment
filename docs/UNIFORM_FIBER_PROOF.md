@@ -10,7 +10,7 @@ is not claimed to be information-theoretically random.
 
 For a deterministic correct base encoder E0_X, define E_X(v)=(E0_X(v),0).
 The implemented encoding is Z+E_X(v+H_X Z), with fresh uniform Z. For each
-valid d and each w in F^r exactly one preimage is Z=d+E_X(v+w).
+valid d and each w in F^N exactly one preimage is Z=d+E_X(v+w).
 Thus encoding is uniform on the fiber; independent uniform values make
 the whole vector uniform, conditional on full row rank and correct solving.
 The code implements extended decoding with `gf128Mul`, adjusts the values
@@ -29,7 +29,7 @@ not silently resampled conditional on input-dependent success.
 
 ## Independent-coordinate rank bound
 
-Fix the full-row-rank base matrix G_C and an off-key a. If G_a is outside
+Fix the N-row full-row-rank base matrix G_C and an off-key a. If G_a is outside
 span(G_C), extension cannot make it dependent. Otherwise the coefficients
 c such that G_a=c^T G_C are unique. Extended dependence requires
 rho(a)=c^T rho(C), which has probability 1/|F| because the off-key oracle
