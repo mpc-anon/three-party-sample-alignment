@@ -1,0 +1,33 @@
+{
+  "scope": "Earlier binary; excluded from final supplementary statistics; corrected and entire bounded study rerun",
+  "failures": [
+    {
+      "correct": false,
+      "false_positives": 4096,
+      "false_negatives": 0,
+      "case": "bucketed_partial_16384_0_difference",
+      "binary_sha256": "67177d8772de242a6259cf179f33cb77981b2c5d71538b1977fd2edcc83289e3"
+    },
+    {
+      "correct": false,
+      "false_positives": 65536,
+      "false_negatives": 0,
+      "case": "bucketed_partial_262144_3_difference",
+      "binary_sha256": "67177d8772de242a6259cf179f33cb77981b2c5d71538b1977fd2edcc83289e3"
+    },
+    {
+      "correct": false,
+      "false_positives": 65536,
+      "false_negatives": 0,
+      "case": "bucketed_partial_262144_4_difference",
+      "binary_sha256": "67177d8772de242a6259cf179f33cb77981b2c5d71538b1977fd2edcc83289e3"
+    },
+    {
+      "correct": false,
+      "false_positives": 16384,
+      "false_negatives": 0,
+      "case": "bucketed_partial_65536_4_difference",
+      "binary_sha256": "67177d8772de242a6259cf179f33cb77981b2c5d71538b1977fd2edcc83289e3"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+test_all_regions_and_output_counts (test_datasets.DatasetTests.test_all_regions_and_output_counts) ... ok
+test_edge_cases (test_datasets.DatasetTests.test_edge_cases) ... ok
+test_reproducibility (test_datasets.DatasetTests.test_reproducibility) ... ok
+{"correct": true, "actual_count": 8, "core_seconds": 0.010945766, "sent_bytes": 313002}
+{"correct": true, "actual_count": 8, "core_seconds": 0.047312251, "sent_bytes": 702953}
+{"correct": true, "actual_count": 0, "core_seconds": 0.010648842, "sent_bytes": 313194}
+{"correct": true, "actual_count": 0, "core_seconds": 0.048271964, "sent_bytes": 700377}
+{"correct": true, "actual_count": 0, "core_seconds": 0.009265001, "sent_bytes": 313002}
+{"correct": true, "actual_count": 16, "core_seconds": 0.047341947, "sent_bytes": 700153}
+{"correct": true, "actual_count": 8, "core_seconds": 0.010123994, "sent_bytes": 321754}
+{"correct": true, "actual_count": 16, "core_seconds": 0.047828875, "sent_bytes": 710137}
+test_difference_and_empty_inputs (test_native_integration.NativeIntegration.test_difference_and_empty_inputs) ... ok
+{"correct": true, "actual_count": 64, "core_seconds": 0.010670771, "sent_bytes": 397394}
+{"correct": true, "actual_count": 64, "core_seconds": 0.010355909, "sent_bytes": 318378}
+{"correct": true, "actual_count": 64, "core_seconds": 0.0132532, "sent_bytes": 397394}
+{"correct": true, "actual_count": 64, "core_seconds": 0.011683181, "sent_bytes": 318378}
+{"correct": true, "actual_count": 64, "core_seconds": 0.011279712, "sent_bytes": 397394}
+{"correct": true, "actual_count": 64, "core_seconds": 0.011072184, "sent_bytes": 318378}
+{"correct": true, "actual_count": 64, "core_seconds": 0.011429374, "sent_bytes": 397394}
+{"correct": true, "actual_count": 64, "core_seconds": 0.010830834, "sent_bytes": 318378}
+{"correct": true, "actual_count": 64, "core_seconds": 0.012040725, "sent_bytes": 397394}
+{"correct": true, "actual_count": 64, "core_seconds": 0.011592228, "sent_bytes": 318378}
+test_intersection_zero_third_share_and_layout (test_native_integration.NativeIntegration.test_intersection_zero_third_share_and_layout) ... ok
+{"correct": true, "actual_count": 4096, "core_seconds": 1.09626601, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.071617656, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.13091353, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.139776835, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.221369877, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.219012691, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.14877769, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.098715136, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.021657341, "sent_bytes": 7099522}
+{"correct": true, "actual_count": 4096, "core_seconds": 1.127693634, "sent_bytes": 7099522}
+test_parallel_randomized_solver_then_rot (test_native_integration.NativeIntegration.test_parallel_randomized_solver_then_rot) ... ok
+test_exact_uniformity_every_value (test_uniform_fiber.UniformFiber.test_exact_uniformity_every_value) ... ok
+test_joint_pivot_view (test_uniform_fiber.UniformFiber.test_joint_pivot_view) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 12.710s
+
+OK

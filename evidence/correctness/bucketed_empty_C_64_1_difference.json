@@ -1,0 +1,108 @@
+{
+  "correct": true,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "expected_count": 32,
+  "actual_count": 32,
+  "wall_seconds": 0.10636945698934142,
+  "core_seconds": 0.055753105,
+  "sent_bytes": 705097,
+  "received_bytes": 705097,
+  "max_role_rss_kib": 24856,
+  "logical_program_entries": 193,
+  "output_sha256": "091110b3b0185ad6ec8b94d2fcf3bbe754f50beb28087ccfa153e1dfe3a3704a",
+  "roles": [
+    {
+      "role": 1,
+      "mode": "difference",
+      "core_seconds": 0.053784884,
+      "total_seconds": 0.058700082,
+      "sent_bytes": 611042,
+      "received_bytes": 94007,
+      "peak_rss_kib": 24856,
+      "program_entries": 193,
+      "opprf_calls": 2,
+      "phases": {
+        "connect": 0.004903314,
+        "membership_B": 0.009337805,
+        "bssPMT_C": 0.031843655,
+        "ROT": 0.004698363,
+        "reconstruct": 0.002770534
+      },
+      "output_count": 32
+    },
+    {
+      "role": 2,
+      "mode": "difference",
+      "core_seconds": 0.050901953,
+      "total_seconds": 0.053147123,
+      "sent_bytes": 34921,
+      "received_bytes": 278681,
+      "peak_rss_kib": 24856,
+      "program_entries": 192,
+      "opprf_calls": 1,
+      "phases": {
+        "connect": 0.00222559,
+        "membership_B": 0.009028092,
+        "reconstruct": 9.4907e-05
+      }
+    },
+    {
+      "role": 3,
+      "mode": "difference",
+      "core_seconds": 0.055753105,
+      "total_seconds": 0.056317278,
+      "sent_bytes": 59134,
+      "received_bytes": 332409,
+      "peak_rss_kib": 24856,
+      "program_entries": 1,
+      "opprf_calls": 1,
+      "phases": {
+        "connect": 0.000555634,
+        "membership_B": 0.000482123,
+        "bssPMT_C": 0.040568162,
+        "ROT": 0.004833554,
+        "reconstruct": 7.3462e-05
+      }
+    }
+  ],
+  "config": {
+    "mode": "difference",
+    "backend": "bucketed",
+    "case": "empty_C",
+    "nominal_size": 64,
+    "sizes": [
+      64,
+      64,
+      0
+    ],
+    "venn_counts": {
+      "A": 32,
+      "B": 32,
+      "C": 0,
+      "AB": 32,
+      "AC": 0,
+      "BC": 0,
+      "ABC": 0
+    },
+    "dataset_seed": 20261215,
+    "computational_security_bits": 128,
+    "field_bits": 128,
+    "okvs_ssp": 40,
+    "opprf_internal_ssp": 40,
+    "threads_requested": 4,
+    "gmw_triple_threads_upstream": 2,
+    "max_program_entries_per_chunk": 262144,
+    "crypto_randomness": "OS entropy; never fixed by the dataset seed",
+    "network": "unshaped localhost TCP",
+    "accounting": "one full fresh execution; connection and core separately; core includes all preprocessing, base OTs, and final completion barriers",
+    "binary_sha256": "52908c95b19a767ec76dcbbd43b4be70de6d09aaf14a6648efbb78b49676d958",
+    "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "input_sha256": {
+      "P1": "f66e6ef5c0f10d86b440d54df7da2f0e41c346340d92ec722467d33a6c63090d",
+      "P2": "305af06f556ae55bbef2eb7bbdcdfbb768a478d1bf04572d0feba9286f6174fe",
+      "P3": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
