@@ -37,12 +37,49 @@ and negligible/appropriately simulated abort behavior are required. Public
 hash seeds are not silently resampled until success. Whole-system privacy
 also requires the leader/ordinary-party and primitive compositions.
 
-For unintended matches at b not in C, one additionally needs the augmented
-row H_b outside span(H_C). A nonzero residual coefficient then leaves a uniform
-field element, giving a 1/|F| pairwise equality probability. For b in C but not
-equal to a tested a, the two decoding rows must be distinct. The union bound
-over candidate/pivot pairs must add the probability of these rank/row failures;
-ordinary OKVS correctness on programmed keys alone does not bound that event.
-An instantiation-specific numerical bound on the augmented-row failure remains
-to be established. Output tests and the accompanying exhaustive GF(2) toy
-checks do not prove that bound or quantify cryptographic security.
+## Refined unintended-match argument
+
+For candidate a and pivot key b, programmed-key recovery at b gives
+
+    H_b D' - H_a D1 = (H_b - H_a) D1 + H_b (D3 + D3').
+
+D1 is uniform independently of (D3,D3') in the uniform-source hybrid.
+If b != a and H_b != H_a, the first term is uniform even after fixing
+(D3,D3'), regardless of whether b is in C. If b=a is a false candidate,
+then a is in (A intersection B) minus C. Only these self-pairs need the
+additional condition H_a outside span(H_C), including padded constraints.
+Given H_C D3, this condition leaves H_a D3 uniform. Fresh independent dummy
+values and refresh coins do not depend on that remaining uniform value.
+Thus the residual is uniform in both cases, with equality probability 1/|F|.
+
+Let delta_j(theta) bound rank deficiency for a fixed list of j distinct keys
+under the SAME decoder parameters theta, over the independent public seed.
+For N padded C constraints, each self-pair augmented-row failure is bounded
+by delta_(N+1)(theta). Their union has bound s*delta_(N+1)(theta), where
+s=|(A intersection B) minus C|. Distinct tested-row collisions and deficient
+programmed-key maps must also be budgeted. A rank bound for N programmed
+rows does not automatically certify N+1 rows with unchanged parameters.
+No numerical value for this augmented-rank bound is established here.
+In particular, a binary independent-matrix bound cannot simply be applied
+to the structured GF128 Baxos decoder.
+
+The pivot lemma is a fixed-good-map distribution argument. It does not
+condition or resample the public seed according to an input-dependent
+success test. Bad-map and observable-abort events require explicit failure
+bounds or simulation. Whole-protocol primitive composition remains separate.
+
+## Literature basis
+
+- Garimella et al., Oblivious Key-Value Stores and Amplification for Private
+  Set Intersection (CRYPTO 2021), Section 2.2: linear decoding and uniform
+  solution sampling. DOI: https://doi.org/10.1007/978-3-030-84245-1_14
+  Readable version: https://opencryptology.org/2021/883/versions/20210629T212138Z.pdf
+- Raghuraman and Rindal, Blazing Fast PSI from Improved OKVS and Subfield
+  VOLE (CCS 2022): structured sparse/dense rows and clustering.
+  DOI: https://doi.org/10.1145/3548606.3560658
+  Early version (March 8, 2022), Sections 2-3:
+  https://opencryptology.org/2022/320/versions/20220308T130022Z.pdf
+
+These sources motivate the primitive conditions; they do not, by citation
+alone, prove the complete correlated refresh transcript or a numerical
+failure bound for this implementation's unchanged decoder parameters.
