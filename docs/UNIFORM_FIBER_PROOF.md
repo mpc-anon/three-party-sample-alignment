@@ -1,85 +1,82 @@
-# Explicit encoding and pivot argument
+# Completed decoder and correlated reduction
 
-Let the common linear decoder for a fixed key list X be the full-row-rank map
-H_X: F^m -> F^r. Let E_X(v) be any deterministic correct encoding such that
-H_X E_X(v)=v. Define
+Write G_x for the base Baxos row in F^m0. The correlated-reduction wrapper
+uses H_x=(G_x,rho(x)) in F^(m0+1). rho is modeled as an independent random
+oracle, separate from the base decoder. Its concrete implementation uses
+cryptoTools RandomOracle (Blake2) with domain
+`align-okvs-independent-column-v1`, an independently sampled public 128-bit
+salt, and the 128-bit key. Outputs are 128-bit GF elements. A concrete hash
+is not claimed to be information-theoretically random.
 
-    Enc_X(v;Z) = Z + E_X(v + H_X Z),    Z uniform in F^m.
+For a deterministic correct base encoder E0_X, define E_X(v)=(E0_X(v),0).
+The implemented encoding is Z+E_X(v+H_X Z), with fresh uniform Z. For each
+valid d and each w in F^r exactly one preimage is Z=d+E_X(v+w).
+Thus encoding is uniform on the fiber; independent uniform values make
+the whole vector uniform, conditional on full row rank and correct solving.
+The code implements extended decoding with `gf128Mul`, adjusts the values
+before the base solve, and verifies all programmed decodes.
 
-The native OKVS wrapper implements this expression using Baxos for E and H.
-It adds one batch decode and a vector XOR to a deterministic Baxos solve.
+## Pivot's complete joint view
 
-For any d with H_X d=v and any w in F^r, exactly one preimage is
-Z=d+E_X(v+w); it satisfies H_X Z=w and Enc_X(v;Z)=d. Every valid d thus has
-exactly |F|^r preimages. Enc is uniform on the fiber H_X^-1(v). This counting
-argument does not require assuming that a library's unspecified free-variable
-randomization samples that fiber uniformly. XOR is field addition here.
+For each fixed good public map, D1 is uniform and independent of D3.
+Hence D2=D1+D3 is uniform independently of D3. Full row rank of G_C
+implies full row rank of H_C. Uniform decoded values and fresh uniform-fiber
+refresh make D3' uniform independently of D2. The pivot simulator samples
+the joint pair (D2,D3'), computes its local refresh on B and all aggregates.
+It includes local coins, both public seeds and the oracle in the view.
+Bad maps and observable aborts are charged separately; public seeds are
+not silently resampled conditional on input-dependent success.
 
-With independent uniform values v, the whole vector Enc_X(v;Z) is uniform in
-F^m, independent of X, conditional on compatible full-rank maps and success.
-Random dummy padding values preserve this statement.
+## Independent-coordinate rank bound
 
-In the uniform-source hybrid, D1 is therefore uniform independently of A.
-The initial mask D3 is independent uniform, so D2=D1+D3 is uniform and
-independent of D3. For any fixed C, the full-row-rank H_C sends uniform D3 to
-uniform values; independently randomized uniform-fiber refresh makes D3'
-uniform in F^m. Since D2 is independent of (D3, refresh randomness),
-(D2,D3') is a pair of independent uniform vectors, independent of A and C.
-The pivot simulator can sample those two vectors, compute its own randomized
-refresh on B, and derive the remaining local aggregates/labels. Real PRG
-outputs replace uniform sources computationally when the relevant seeds are
-hidden from the pivot. OPPRF sender privacy is a separate composition step.
+Fix the full-row-rank base matrix G_C and an off-key a. If G_a is outside
+span(G_C), extension cannot make it dependent. Otherwise the coefficients
+c such that G_a=c^T G_C are unique. Extended dependence requires
+rho(a)=c^T rho(C), which has probability 1/|F| because the off-key oracle
+value is independent uniform. Candidate/dummy key collisions are budgeted
+separately. Distinct extended rows coincide with probability at most 1/|F|.
+There is no assumption about N+1 base Baxos rows under unchanged parameters.
 
-**Conditions and residual scope.** This is a conditional linear-algebra result,
-not an unconditional proof about all Baxos failure events. Full row rank,
-correct deterministic solve, common map/length, independence of randomness,
-and negligible/appropriately simulated abort behavior are required. Public
-hash seeds are not silently resampled until success. Whole-system privacy
-also requires the leader/ordinary-party and primitive compositions.
+The equality residual at pivot b for candidate a is
 
-## Refined unintended-match argument
+    H_b D' - H_a D1 = (H_b-H_a) D1 + H_b (D3+D3').
 
-For candidate a and pivot key b, programmed-key recovery at b gives
+For b!=a it is uniform when the rows differ. For b=a outside C it is
+uniform when the augmented row is independent. In each case, charging the
+exceptional event as well gives at most 2/|F| per false pair. Union bounding
+at most nA*nB pairs and nA final zero tests gives
 
-    H_b D' - H_a D1 = (H_b - H_a) D1 + H_b (D3 + D3').
+    error <= epsilon_base + epsilon_padding_hash_binning
+             + (2*nA*nB+nA)/|F|
 
-D1 is uniform independently of (D3,D3') in the uniform-source hybrid.
-If b != a and H_b != H_a, the first term is uniform even after fixing
-(D3,D3'), regardless of whether b is in C. If b=a is a false candidate,
-then a is in (A intersection B) minus C. Only these self-pairs need the
-additional condition H_a outside span(H_C), including padded constraints.
-Given H_C D3, this condition leaves H_a D3 uniform. Fresh independent dummy
-values and refresh coins do not depend on that remaining uniform value.
-Thus the residual is uniform in both cases, with equality probability 1/|F|.
+in the ideal-primitive/uniform-source/independent-oracle model. Concrete
+primitive correctness errors and computational replacement terms are added
+separately. At nA=nB=2^18 and |F|=2^128 the explicit term is below 2^-90;
+this is NOT the total failure probability. Base rank, encoding and abort
+conditions remain standard primitive requirements; SSP40 is not identified
+with the whole-execution guarantee. Successful real matches are preserved
+on successful executions. Accidental equality is a false-positive mechanism;
+abort and true-match correctness are separate issues.
 
-Let delta_j(theta) bound rank deficiency for a fixed list of j distinct keys
-under the SAME decoder parameters theta, over the independent public seed.
-For N padded C constraints, each self-pair augmented-row failure is bounded
-by delta_(N+1)(theta). Their union has bound s*delta_(N+1)(theta), where
-s=|(A intersection B) minus C|. Distinct tested-row collisions and deficient
-programmed-key maps must also be budgeted. A rank bound for N programmed
-rows does not automatically certify N+1 rows with unchanged parameters.
-No numerical value for this augmented-rank bound is established here.
-In particular, a binary independent-matrix bound cannot simply be applied
-to the structured GF128 Baxos decoder.
+## Implementation and measurements
 
-The pivot lemma is a fixed-good-map distribution argument. It does not
-condition or resample the public seed according to an input-dependent
-success test. Bad-map and observable-abort events require explicit failure
-bounds or simulation. Whole-protocol primitive composition remains separate.
+All roles use the extended vector length, encoding, decode and refresh.
+Two salt transmissions and one extra field element per transmitted OKVS
+vector are counted, as are all hashes and field products. The 100 current
+supplementary evidence records were rerun on this revised binary; they are
+not relabeled measurements from the earlier wrapper. There are 10 passing
+regression tests, including exhaustive GF(4) completion checks on 3120
+base-matrix/query configurations. These small-field checks do not measure
+concrete cryptographic failure probabilities or replace the proofs.
 
-## Literature basis
+## Scope and literature
 
-- Garimella et al., Oblivious Key-Value Stores and Amplification for Private
-  Set Intersection (CRYPTO 2021), Section 2.2: linear decoding and uniform
-  solution sampling. DOI: https://doi.org/10.1007/978-3-030-84245-1_14
-  Readable version: https://opencryptology.org/2021/883/versions/20210629T212138Z.pdf
-- Raghuraman and Rindal, Blazing Fast PSI from Improved OKVS and Subfield
-  VOLE (CCS 2022): structured sparse/dense rows and clustering.
-  DOI: https://doi.org/10.1145/3548606.3560658
-  Early version (March 8, 2022), Sections 2-3:
+The complete protocol still requires secure OPPRF, bssPMT and ROT interfaces,
+hidden-seed PRGs and authenticated confidential channels, with one static
+semi-honest corruption. It does not establish malicious or collusion security.
+The independent-coordinate refinement is derived here without a priority claim.
+
+- Garimella et al. (CRYPTO 2021), Section 2.2, linear OKVS and uniform solutions:
+  https://opencryptology.org/2021/883/versions/20210629T212138Z.pdf
+- Raghuraman and Rindal (CCS 2022), structured rows and clustering:
   https://opencryptology.org/2022/320/versions/20220308T130022Z.pdf
-
-These sources motivate the primitive conditions; they do not, by citation
-alone, prove the complete correlated refresh transcript or a numerical
-failure bound for this implementation's unchanged decoder parameters.

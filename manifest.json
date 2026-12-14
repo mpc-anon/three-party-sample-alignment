@@ -34,13 +34,13 @@
   "gmw_triple_workers_upstream": 2,
   "new_supplementary_executions": 100,
   "all_outputs_exact": true,
-  "binary_sha256": "52908c95b19a767ec76dcbbd43b4be70de6d09aaf14a6648efbb78b49676d958",
+  "binary_sha256": "f0e58b1442cd7f0cdac7b2651c83b2a1ab79677e0d50aa56faef4414e9b0e659",
   "archives": {
     "sparsehash.tar": "19ceed6551403bc0ea07eb345334aad3bd34c0ae4f09a6aac67bc2625453cef2",
     "volepsi.tar": "4dbb27a781b6228dfe2a8776c607c55738c5d168665ab33ab470e1957e3bae1e"
   },
   "patch_sha256": "3e254d005340ac8f9323a373202646f3748b2a799903169f89b7c9b974febfd5",
-  "native_source_sha256": "5e5473b17ad4e55dc9db49dafe2d113504d00c241d28d0f26ac23e8d99efaf6b",
+  "native_source_sha256": "d5b6b9dd7409dbd4d2392b172ed2752159c765ef93faedd49dfe65e84dc058cd",
   "adaptations": [
     "VOLE interface member/configure compatibility",
     "native Silent OT genBaseCors setup for GMW",
@@ -51,5 +51,17 @@
     "unconditional full-protocol privacy",
     "original large-scale reproduction",
     "matched named-baseline speedup"
-  ]
+  ],
+  "correlated_okvs_completion": {
+    "profile": "Baxos-plus-independent-GF128-column-v1",
+    "extra_field_elements_per_vector": 1,
+    "public_salt_bits": 128,
+    "domain": "align-okvs-independent-column-v1",
+    "hash": "cryptoTools RandomOracle: Blake2, 128-bit output",
+    "model": "independent random oracle, separate from base decoder",
+    "newly_rerun_measurements": 100,
+    "algebraic_unittest_cases": 3120,
+    "base_rank_and_abort_assumptions": "retained; internal SSP is not a whole-execution bound"
+  },
+  "regression_tests_passed": 10
 }

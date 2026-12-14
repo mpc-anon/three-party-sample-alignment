@@ -79,3 +79,15 @@ The suite runs serially in deterministic shuffled order, without dropping
 outliers. Five-run means, sample SDs, medians and Student-t 95% intervals are
 descriptive; small-sample intervals depend on approximate normality. No
 statistically unsupported superiority over published baselines is inferred.
+
+
+## Independent-coordinate completion in the revised construction
+
+The outer correlated OKVS now has base Baxos size plus one GF128 element.
+`Okvs::column` hashes a dedicated domain, a fresh independent public salt
+and the key; `decode` adds `column(key).gf128Mul(d.back())`. The base solve
+encodes adjusted values and a zero final coordinate, followed by the fresh
+uniform-fiber vector addition. Both original and refreshed vectors use this
+same extension. See `UNIFORM_FIBER_PROOF.md` for the explicit rank bound,
+random-oracle model, per-comparison versus total false-positive distinction,
+and retained base primitive assumptions. Current evidence was freshly rerun.

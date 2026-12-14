@@ -1,3 +1,3 @@
-qdisc netem 803b: root refcnt 2 limit 100000 delay 9us rate 10Gbit
- Sent 31202718 bytes 30987 pkt (dropped 0, overlimits 0 requeues 0) 
+qdisc netem 803d: root refcnt 2 limit 100000 delay 9us rate 10Gbit
+ Sent 31233768 bytes 31322 pkt (dropped 0, overlimits 0 requeues 0) 
  backlog 0b 0p requeues 0

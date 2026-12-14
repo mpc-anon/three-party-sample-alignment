@@ -118,21 +118,32 @@ oc::BitVector bsspmt(bool sender,Socket& s,Blocks& own,u64 nq,u64 ns,PRNG& prng,
  return bits;
 }
 struct Okvs{
- Baxos b;u64 padded,threads;
- Okvs(u64 n,u64 nt,block seed):padded(std::max<u64>(8,n)),threads(nt){b.init(padded,1<<14,3,40,PaxosParam::GF128,seed);}
+ Baxos b;u64 padded,threads;block columnSalt;
+ Okvs(u64 n,u64 nt,block seed,block salt):padded(std::max<u64>(8,n)),threads(nt),columnSalt(salt){b.init(padded,1<<14,3,40,PaxosParam::GF128,seed);}
+ u64 size(){return b.size()+1;}
+ block column(block x){
+  // Independent RO domain, salted after fixed inputs, separate from Baxos AES.
+  const char* domain="align-okvs-independent-column-v1";oc::RandomOracle h(16);
+  h.Update(domain,std::strlen(domain));h.Update(columnSalt);h.Update(x);block out;h.Final(out);return out;
+ }
  Blocks encode(Blocks keys,Blocks values,PRNG& prng){
   while(keys.size()<padded){keys.push_back(prng.get());values.push_back(prng.get());}
   auto expected=values;
-  // Uniform-fiber wrapper: Z + Encode(v + Decode(Z)). Unlike an implicit
-  // free-variable policy, this has a direct counting proof of uniformity
-  // over all compatible encodings, conditional on full row rank/success.
-  Blocks z(b.size());prng.get(z.data(),z.size());auto hz=decode(keys,z);
+  // Uniform-fiber encoding on the extended map (H_x, rho(x)).
+  // A deterministic right inverse is (Baxos::solve(v), 0).
+  Blocks z(size());prng.get(z.data(),z.size());auto hz=decode(keys,z);
   for(u64 j=0;j<values.size();++j)values[j]=values[j]^hz[j];
-  Blocks d(b.size());b.solve<block>(keys,values,d,nullptr,threads);
+  Blocks base(b.size());b.solve<block>(keys,values,base,nullptr,threads);
+  Blocks d(size(),oc::ZeroBlock);std::copy(base.begin(),base.end(),d.begin());
   for(u64 j=0;j<d.size();++j)d[j]=d[j]^z[j];
   auto check=decode(keys,d);for(u64 j=0;j<check.size();++j)if(check[j]!=expected[j])throw std::runtime_error("OKVS encode correctness invariant failed");return d;
  }
- Blocks decode(Blocks& keys,Blocks& d){Blocks v(keys.size());if(keys.size())b.decode<block>(keys,v,d,threads);return v;}
+ Blocks decode(Blocks& keys,Blocks& d){
+  if(d.size()!=size())throw std::runtime_error("extended OKVS length mismatch");
+  Blocks v(keys.size());if(keys.size())b.decode<block>(keys,v,oc::span<block>(d.data(),b.size()),threads);
+  for(u64 j=0;j<keys.size();++j)v[j]=v[j]^column(keys[j]).gf128Mul(d.back());
+  return v;
+ }
  Blocks refresh(Blocks& keys,Blocks& d,PRNG& prng){return encode(keys,decode(keys,d),prng);}
 };
 void debuglabels(const std::string& dir,int role,Blocks& own,Blocks& labels){if(!std::getenv("ALIGN_DEBUG"))return;std::ofstream f(dir+"/debug-labels-P"+std::to_string(role)+".txt");for(u64 i=0;i<own.size();++i)f<<hex(own[i])<<' '<<hex(labels[i])<<'\n';}
@@ -154,9 +165,9 @@ int main(int argc,char** argv){
   if(role==2||role==3)s23=connect(port+2,role==2);
   stats.phase("connect",total);auto core=Clock::now();Blocks r1(wireN,oc::ZeroBlock),r2(wireN,oc::ZeroBlock),r3(wireN,oc::ZeroBlock);
   if(mode=="intersection"){
-   auto t=Clock::now();block hashseed;
-   if(role==1){hashseed=prng.get();tx(s12,hashseed);tx(s13,hashseed);}else if(role==2)rx(s12,hashseed);else rx(s13,hashseed);
-   Okvs okvs(std::max({nA,nB,nC}),threads,hashseed);Blocks d(okvs.b.size());
+   auto t=Clock::now();block hashseed,columnSalt;
+   if(role==1){hashseed=prng.get();columnSalt=prng.get();tx(s12,hashseed);tx(s13,hashseed);tx(s12,columnSalt);tx(s13,columnSalt);}else if(role==2){rx(s12,hashseed);rx(s12,columnSalt);}else{rx(s13,hashseed);rx(s13,columnSalt);}
+   Okvs okvs(std::max({nA,nB,nC}),threads,hashseed,columnSalt);Blocks d(okvs.size());
    Blocks labels;
    if(role==1){
     labels.resize(nA);for(auto& v:labels)v=prng.get();auto d1=okvs.encode(own,labels,prng);block seed=prng.get();PRNG p3(seed);Blocks d3(d.size());p3.get(d3.data(),d3.size());

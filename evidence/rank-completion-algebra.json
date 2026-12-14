@@ -1,0 +1,8 @@
+{
+  "field": "GF(4)",
+  "base_dimension": 2,
+  "full_rank_base_and_query_cases": 3120,
+  "maximum_augmented_rank_failure_probability": 0.25,
+  "expected_bound": "1/4",
+  "cryptographic_instantiation_verified": false
+}

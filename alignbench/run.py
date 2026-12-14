@@ -31,6 +31,7 @@ def run_case(out,kind,n,seed,mode,threads=4,cap=262144,timeout=600,backend='buck
     expected=oracle(sets,mode)
     config={'mode':mode,'backend':backend,'case':kind,'nominal_size':n,'sizes':sizes,'venn_counts':counts,'dataset_seed':seed,
             'computational_security_bits':128,'field_bits':128,'okvs_ssp':40,'opprf_internal_ssp':40,
+            'correlated_okvs_profile':'Baxos-plus-independent-GF128-column-v1','column_hash':'Blake2 128-bit; independent domain and fresh public 128-bit salt; RO model',
             'threads_requested':threads,'gmw_triple_threads_upstream':2,'max_program_entries_per_chunk':cap,
             'crypto_randomness':'OS entropy; never fixed by the dataset seed','network':os.environ.get('ALIGN_NETWORK_PROFILE','unshaped localhost TCP'),
             'accounting':'one full fresh execution; connection and core separately; core includes all preprocessing, base OTs, and final completion barriers',

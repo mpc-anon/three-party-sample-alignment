@@ -87,3 +87,10 @@ lists; bulk lists are intentionally not committed. Local per-run logs and
 outputs remain available in the execution output directory. The published
 per-trial records and fingerprints permit inspecting the reported statistics;
 regeneration/rerunning provides independent output verification.
+
+
+The current 100 records use the revised independent-coordinate correlated
+decoder. See `manifest.json` for its binary fingerprint and hash model.
+All timings were rerun after that change. Earlier evidence versions remain
+in repository history. The extra rank event is bounded in the independent
+random-oracle model; base encoding/abort and primitive assumptions remain.
