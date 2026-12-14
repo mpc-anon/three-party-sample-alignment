@@ -1,0 +1,84 @@
+{
+  "purpose": "reference baseline configuration sources; not historical run versions",
+  "inspected_on": "2026-12-14",
+  "snapshots": [
+    {
+      "repository": "https://github.com/osu-crypto/MultipartyPSI",
+      "inspected_commit": "44e965607b0d27416420d32cd09e6fcc34782c3a",
+      "default_branch": "implement",
+      "inspected_files": [
+        ".gitmodules",
+        "CMakeLists.txt",
+        "README.md",
+        "cryptoTools/CMakeLists.txt",
+        "cryptoTools/readme.md",
+        "frontend/CLP.cpp",
+        "frontend/CLP.h",
+        "frontend/CMakeLists.txt",
+        "frontend/OtBinMain.cpp",
+        "frontend/OtBinMain.h",
+        "frontend/bitPosition.cpp",
+        "frontend/bitPosition.h",
+        "frontend/main.cpp",
+        "frontend/miraclTest.cpp",
+        "frontend/util.cpp",
+        "frontend/util.h",
+        "libOPRF/CMakeLists.txt",
+        "libOTe/.gitmodules",
+        "libOTe/CMakeLists.txt",
+        "libOTe/README.md",
+        "libPSI_Tests/CMakeLists.txt"
+      ],
+      "purpose": "source/default inspection only; not historical execution provenance",
+      "repository_gitlinks": []
+    },
+    {
+      "repository": "https://github.com/private-panda/oring",
+      "inspected_commit": "3bff7cf55f3f0fc1702f93f2f580a086408d73a5",
+      "default_branch": "master",
+      "inspected_files": [
+        "CMakeLists.txt",
+        "mpsi.cpp",
+        "okvs/CMakeLists.txt",
+        "oring_t1.cpp",
+        "readme.md",
+        "run_protocol.sh"
+      ],
+      "purpose": "source/default inspection only; not historical execution provenance",
+      "repository_gitlinks": [
+        {
+          "path": "okvs/xxHash",
+          "commit": "4ebd833a2b2b0bd3059c8c7ac428de849e48b925"
+        }
+      ]
+    },
+    {
+      "repository": "https://github.com/orzcy/BZS-MPSI",
+      "inspected_commit": "096d4ad573827406e45c4eb04a94228eec93335f",
+      "default_branch": "main",
+      "inspected_files": [
+        "CMakeLists.txt",
+        "README.md",
+        "frontend/CMakeLists.txt",
+        "frontend/main.cpp",
+        "frontend/messagePassingExample.h",
+        "frontend/networkSocketExample.h",
+        "frontend/perf.cpp",
+        "frontend/perf.h",
+        "tests/CMakeLists.txt",
+        "volePSI/CMakeLists.txt",
+        "volePSI/Mpsi.cpp",
+        "volepsi_README.md"
+      ],
+      "purpose": "source/default inspection only; not historical execution provenance",
+      "repository_gitlinks": []
+    }
+  ],
+  "sources": {
+    "KMP+17": "https://acmccs.github.io/papers/p1257-kolesnikovA.pdf",
+    "WYC24": "https://www.usenix.org/system/files/usenixsecurity24-wu-mingli.pdf",
+    "GLW+24": "https://github.com/orzcy/BZS-MPSI",
+    "Dong et al.": "https://arxiv.org/html/2504.20050v1"
+  },
+  "measurements_rerun": false
+}

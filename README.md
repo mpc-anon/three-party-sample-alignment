@@ -66,7 +66,7 @@ authors' behalf; third-party code retains its own licenses.
 
 ## Recorded revision evidence
 
-The recorded small study has 100 exact-output executions: 40 controlled
+The recorded supplementary study has 100 exact-output executions: 40 controlled
 correctness cases and 60 repeated timing runs (256, 1024, 4096 inputs per party,
 five runs per size/mode/network). `evidence/lan` and `evidence/wan` include each
 individual result, mean/SD/median/t-based interval summaries, parameters and
@@ -74,7 +74,7 @@ input/output fingerprints. `evidence/network` records actual qdiscs and RTTs.
 The supplementary experiment is distinct from the original paper's large-scale
 figures. No old coordinate is relabeled as a new native measurement.
 
-To repeat this bounded study:
+To repeat this supplementary study:
 
 ```powershell
 docker run --rm --mount "type=bind,source=$($PWD.Path)/results,target=/results" three-party-align:research -m alignbench.suite --output /results/correctness --correctness-only
@@ -94,3 +94,7 @@ decoder. See `manifest.json` for its binary fingerprint and hash model.
 All timings were rerun after that change. Earlier evidence versions remain
 in repository history. The extra rank event is bounded in the independent
 random-oracle model; base encoding/abort and primitive assumptions remain.
+
+Baseline configuration references and inspected source versions are documented
+in [docs/BASELINE_CONFIGURATIONS.md](docs/BASELINE_CONFIGURATIONS.md).
+They are distinguished from the current implementation and retained plots.
