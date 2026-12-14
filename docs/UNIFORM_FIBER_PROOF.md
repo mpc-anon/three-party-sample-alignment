@@ -80,3 +80,10 @@ The independent-coordinate refinement is derived here without a priority claim.
   https://opencryptology.org/2021/883/versions/20210629T212138Z.pdf
 - Raghuraman and Rindal (CCS 2022), structured rows and clustering:
   https://opencryptology.org/2022/320/versions/20220308T130022Z.pdf
+
+
+The code also explicitly aborts on repeated pivot labels. On good maps,
+D3' is uniform independently of the pivot refresh, so D' is uniform.
+Full-row-rank H_B gives jointly uniform pivot labels. Their collision-abort
+probability is at most nB*(nB-1)/(2*|F|), budgeted separately from a
+false-positive output (the manuscript includes it in its hashing/bin budget).
