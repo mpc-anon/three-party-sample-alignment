@@ -87,3 +87,22 @@ D3' is uniform independently of the pivot refresh, so D' is uniform.
 Full-row-rank H_B gives jointly uniform pivot labels. Their collision-abort
 probability is at most nB*(nB-1)/(2*|F|), budgeted separately from a
 false-positive output (the manuscript includes it in its hashing/bin budget).
+
+## Party views and the simulation definition
+
+For role i, the real view consists of its input Xi, random tape, public
+setup information and ordered received transcript, including subprotocol
+outputs. Its sent messages, derived local state and final output follow
+from these data and the protocol. Public information includes parameters,
+roles, mode, agreed sizes, independently sampled public seeds and bin
+counts. The candidate-to-bin map stays private to P1. Observable aborts
+are covered by the stated failure/simulation conditions; they do not
+permit arbitrary input-dependent leakage.
+
+For each admissible corruption set C of size at most one, there must be
+one polynomial-time simulator Sim_C that works for every valid input
+family. It receives the security parameter, the corrupted party's input,
+public leakage and its prescribed output. P1 receives the selected set;
+P2 and P3 receive no result. The quantifier order fixes the simulator
+before the honest inputs are chosen. The construction's theorem retains
+the encoding/rank, abort, random-oracle and subprotocol assumptions.
