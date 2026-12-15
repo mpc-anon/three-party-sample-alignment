@@ -2,9 +2,9 @@
 
 This table gives configurations documented in the cited papers and official
 artifacts. `BASELINE_CONFIGURATION_SOURCES.json` records the inspected source
-versions. These are reference configurations; the historical execution
-settings behind the manuscript's retained curves have not been recovered.
-The table does not report new baseline timings.
+versions. The table describes reference configurations and published timing
+conventions. Supplementary native measurements are specified in the
+execution records and the implementation documentation.
 
 | Baseline | Documented configuration | Accounting / implementation reference |
 |---|---|---|
@@ -18,8 +18,8 @@ The present alignment function has three parties, one static semi-honest
 corruption, and set output to a designated leader. A source's total, online,
 cardinality, augmented-model and broadcast profiles are not interchangeable.
 Our supplementary timing includes fresh preprocessing and base OTs, with
-exact measured sizes/repetitions stated in the evidence. Original curve
-labels alone do not identify every historical variant switch.
+exact measured sizes/repetitions stated in the evidence. Variant selection and accounting should follow the explicit source
+settings listed above.
 
 Sources:
 

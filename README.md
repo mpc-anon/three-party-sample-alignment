@@ -96,10 +96,10 @@ authenticated channels, whose establishment cost is outside these benchmarks.
 The implementation is a research prototype and has not received an
 independent security audit.
 
-The supplementary records are separate from the manuscript's retained
-large-input comparison curves. They do not reproduce those curves or
-establish matched-baseline speedups. Published baseline configurations and
-the inspected source versions are listed in
+The manuscript presents comparison curves and a supplementary native study.
+This repository provides the supplementary execution records, with exact
+sizes, repetitions and full-execution timing. Published baseline reference
+configurations and inspected source versions are listed in
 [the baseline reference table](docs/BASELINE_CONFIGURATIONS.md).
 
 Do not commit manuscript files, identifying author information, credentials

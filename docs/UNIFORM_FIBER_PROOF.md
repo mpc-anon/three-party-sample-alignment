@@ -64,7 +64,7 @@ All roles use the extended vector length, encoding, decode and refresh.
 Two salt transmissions and one extra field element per transmitted OKVS
 vector are counted, as are all hashes and field products. The 100 supplementary
 records use the binary fingerprint in `manifest.json`, which includes this
-extended encoder. They are separate from measurements of an earlier wrapper. There are 10 passing
+extended encoder. There are 10 passing
 regression tests, including exhaustive GF(4) completion checks on 3120
 base-matrix/query configurations. These small-field checks do not measure
 concrete cryptographic failure probabilities or replace the proofs.

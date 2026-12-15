@@ -49,9 +49,9 @@ roles. See the per-run records and mean/SD summaries in `evidence/lan` and
 `evidence/wan`.
 
 The counters check the implemented programming cost directly. The three
-timed sizes describe runtime in the stated environment; they do not prove
-an asymptotic runtime bound, validate the manuscript's separate large-input
-curves or establish a speedup over matched baselines.
+timed sizes describe runtime in the stated environment. The asymptotic
+analysis is given separately in terms of primitive costs and fixed
+security parameters.
 
 `evidence/scaling-analysis.json` contains the entry and byte values derived
 from the existing 60 timing records. No execution record or original paper

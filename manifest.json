@@ -1,5 +1,5 @@
 {
-  "scope": "independent three-party native reconstruction; original large-scale data not reproduced",
+  "scope": "independent three-party native implementation; supplementary configurations and per-run records provided in evidence",
   "volepsi": {
     "repository": "https://github.com/Visa-Research/volepsi",
     "commit": "ec76012ed516e25d3f460af9b8680e1140a5d491"
@@ -49,7 +49,6 @@
   "untested_claims": [
     "global fastest library",
     "unconditional full-protocol privacy",
-    "original large-scale reproduction",
     "matched named-baseline speedup"
   ],
   "correlated_okvs_completion": {

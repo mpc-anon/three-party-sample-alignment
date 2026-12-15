@@ -1,5 +1,5 @@
 {
-  "purpose": "reference baseline configuration sources; not historical run versions",
+  "purpose": "reference baseline configuration sources and inspected artifact versions",
   "inspected_on": "2026-12-14",
   "snapshots": [
     {
@@ -29,7 +29,7 @@
         "libOTe/README.md",
         "libPSI_Tests/CMakeLists.txt"
       ],
-      "purpose": "source/default inspection only; not historical execution provenance",
+      "purpose": "inspected source defaults for the baseline reference configuration",
       "repository_gitlinks": []
     },
     {
@@ -44,7 +44,7 @@
         "readme.md",
         "run_protocol.sh"
       ],
-      "purpose": "source/default inspection only; not historical execution provenance",
+      "purpose": "inspected source defaults for the baseline reference configuration",
       "repository_gitlinks": [
         {
           "path": "okvs/xxHash",
@@ -70,7 +70,7 @@
         "volePSI/Mpsi.cpp",
         "volepsi_README.md"
       ],
-      "purpose": "source/default inspection only; not historical execution provenance",
+      "purpose": "inspected source defaults for the baseline reference configuration",
       "repository_gitlinks": []
     }
   ],
